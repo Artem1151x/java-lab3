@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+  <h:head>
+    <title>Computer List</title>
+  </h:head>
+  <h:body>
+    <h:form id="form">
+      <p:growl id="msgs" showDetail="true"/>
+      <div class="toolbar">
+        <div class="search-container">
+          <p:inputText value="#{computerBean.searchQuery}" placeholder="Search by name..." styleClass="search-input"/>
+          <p:commandButton value="Search" icon="pi pi-search" action="#{computerBean.search()}" update="computerTable" styleClass="ui-button-outlined"/>
+        </div>
+        <p:commandButton value="Add New Computer" icon="pi pi-plus" type="button" onclick="PF('computerDialog').show()" styleClass="ui-button-success add-button"/>
+      </div>
+      <p:dataTable id="computerTable" value="#{computerBean.computers}" var="c" editable="true" paginator="true" rows="5" rowKey="#{c.id}" paginatorPosition="bottom" emptyMessage="No computers found">
+        <p:ajax event="rowEdit" listener="#{computerBean.update()}" update=":form:msgs"/>
+        <p:column headerText="ID" styleClass="id-column">
+          <h:outputText value="#{c.id}"/>
+        </p:column>
+        <p:column headerText="Computer Name">
+          <p:cellEditor>
+            <f:facet name="output"><h:outputText value="#{c.computerModel}"/></f:facet>
+            <f:facet name="input"><p:inputText value="#{c.computerModel}" styleClass="table-input"/></f:facet>
+          </p:cellEditor>
+        </p:column>
+        <p:column headerText="CPU Model">
+          <p:cellEditor>
+            <f:facet name="output"><h:outputText value="#{c.cpuModel}"/></f:facet>
+            <f:facet name="input"><p:inputText value="#{c.cpuModel}" styleClass="table-input"/></f:facet>
+          </p:cellEditor>
+        </p:column>
+        <p:column headerText="GPU Model">
+          <p:cellEditor>
+            <f:facet name="output"><h:outputText value="#{c.gpuModel}"/></f:facet>
+            <f:facet name="input"><p:inputText value="#{c.gpuModel}" styleClass="table-input"/></f:facet>
+          </p:cellEditor>
+        </p:column>
+        <p:column headerText="Memory Capacity">
+          <p:cellEditor>
+            <f:facet name="output"><h:outputText value="#{c.memoryCapacity}"/></f:facet>
+            <f:facet name="input"><p:inputText value="#{c.memoryCapacity}" styleClass="table-input"/></f:facet>
+          </p:cellEditor>
+        </p:column>
+        <p:column headerText="PSU Rating">
+          <p:cellEditor>
+            <f:facet name="output"><h:outputText value="#{c.psuRating}"/></f:facet>
+            <f:facet name="input"><p:inputText value="#{c.psuRating}" styleClass="table-input"/></f:facet>
+          </p:cellEditor>
+        </p:column>
+        <p:column headerText="Price">
+          <p:cellEditor>
+            <f:facet name="output"><h:outputText value="#{c.price}"/></f:facet>
+            <f:facet name="input"><p:inputText value="#{c.price}" styleClass="table-input"/></f:facet>
+          </p:cellEditor>
+        </p:column>
+        <p:column styleClass="row-editor-column">
+          <p:rowEditor editTitle="Edit" cancelTitle="Cancel" saveTitle="Save"/>
+        </p:column>
+        <p:column styleClass="delete-column">
+          <p:commandButton icon="pi pi-trash" action="#{computerBean.delete(c)}" update=":form:computerTable :form:msgs" styleClass="ui-button-danger"/>
+        </p:column>
+      </p:dataTable>
+    </h:form>
+    <p:dialog header="Add New Computer" widgetVar="computerDialog" modal="true" resizable="false" width="420" responsive="true" styleClass="computer-dialog">
+      <h:form id="dialogForm">
+        <h:panelGrid columns="2" cellpadding="5" styleClass="dialog-grid">
+          <p:outputLabel for="computerModel" value="Computer Model:"/>
+          <p:inputText id="computerModel" value="#{computerBean.computer.computerModel}" required="true" styleClass="dialog-input"/>
+          <p:outputLabel for="cpuModel" value="CPU Model:"/>
+          <p:inputText id="cpuModel" value="#{computerBean.computer.cpuModel}" styleClass="dialog-input"/>
+          <p:outputLabel for="gpuModel" value="GPU Model:"/>
+          <p:inputText id="gpuModel" value="#{computerBean.computer.gpuModel}" styleClass="dialog-input"/>
+          <p:outputLabel for="memoryCapacity" value="Memory Capacity:"/>
+          <p:inputText id="memoryCapacity" value="#{computerBean.computer.memoryCapacity}" styleClass="dialog-input"/>
+          <p:outputLabel for="psuRating" value="PSU Rating:"/>
+          <p:inputText id="psuRating" value="#{computerBean.computer.psuRating}" styleClass="dialog-input"/>
+          <p:outputLabel for="price" value="Price:"/>
+          <p:inputText id="price" value="#{computerBean.computer.price}" styleClass="dialog-input"/>
+        </h:panelGrid>
+        <div class="dialog-buttons">
+          <p:commandButton value="Save" icon="pi pi-check" action="#{computerBean.add}" update=":form:computerTable :form:msgs @form" oncomplete="if (!args.validationFailed) PF('computerDialog').hide();" styleClass="ui-button-success save-button"/>
+          <p:commandButton value="Cancel" icon="pi pi-times" onclick="PF('computerDialog').hide()" type="button" styleClass="ui-button-secondary"/>
+        </div>
+      </h:form>
+    </p:dialog>
+  </h:body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 6.2023 Resource Definitions//EN" "">
+<resources>
+    <jdbc-connection-pool name="labresPool"
+                          datasource-classname="org.apache.derby.jdbc.EmbeddedDataSource"
+                          res-type="javax.sql.DataSource">
+        <property name="DatabaseName" value="lab3_computer_db"/>
+        <property name="connectionAttributes" value=";create=true"/>
+    </jdbc-connection-pool>
+
+    <!--
+    MySQL alternative (uncomment and comment out Derby pool above if using local MySQL):
+    <jdbc-connection-pool name="labresPool"
+                          datasource-classname="com.mysql.cj.jdbc.MysqlDataSource"
+                          res-type="javax.sql.DataSource">
+        <property name="User" value="root"/>
+        <property name="Password" value="root"/>
+        <property name="URL" value="jdbc:mysql://localhost:3306/labdb?createDatabaseIfNotExist=true&amp;useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+        <property name="driverClass" value="com.mysql.cj.jdbc.Driver"/>
+    </jdbc-connection-pool>
+    -->
+
+    <jdbc-resource enabled="true"
+                   jndi-name="java:app/jdbc/labres"
+                   object-type="user"
+                   pool-name="labresPool"/>
+</resources>

@@ -1,0 +1,4 @@
+com\example\lab3\repository\ComputerRepository.class
+com\example\lab3\computer\Computer.class
+com\example\lab3\bean\ComputerBean.class
+com\example\lab3\services\ComputerServices.class
